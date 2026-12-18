@@ -1,0 +1,9 @@
+NorthLab (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Ali Hamza (Synthetic)
+Age/Sex: 49/M
+Report Date: Dec 12, 2026
+Test Results:
+HbA1c: 7.2 % (Ref: 4.0-5.6)
+Vitamin D: 14 ng/mL (Ref: 30-100)
+Glucose: 101 mg/dl (Ref: 70-110)

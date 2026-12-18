@@ -1,0 +1,8 @@
+NorthLab (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Kamran Iqbal (Synthetic)
+Age/Sex: 57/M
+Test Results:
+Potassium: 6.1 mmol/L (Ref: 3.5-5.1)
+Sodium: 128 mmol/L (Ref: 135-145)
+Calcium: 9.4 mg/dL (Ref: 8.5-10.5)

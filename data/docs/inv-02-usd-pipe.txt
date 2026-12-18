@@ -1,0 +1,10 @@
+CloudHost Services (Synthetic)
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Invoice No: INV-2002
+Date: 2026-12-01
+Items:
+Hosting Plan Monthly | 1 | 49.00 | 49.00
+Domain Renewal | 2 | 15.00 | 30.00
+Subtotal: $ 79.00
+Tax: $ 7.90
+Grand Total: $ 86.90

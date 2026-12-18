@@ -1,0 +1,10 @@
+NorthLab (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Bilal Hussain (Synthetic)
+Age/Sex: 29/M
+Report Date: 2026-12-09
+Test Results:
+Hb: 15.1 g/dL (Ref: 13.0-17.0)
+WBC Count: 7.4 x10^9/L (Ref: 4.0-11.0)
+SGPT: 32 U/L (Ref: 0-41)
+SGOT: 28 U/L (Ref: 0-40)

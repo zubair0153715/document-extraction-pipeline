@@ -1,0 +1,10 @@
+MediSupply Traders (Synthetic)
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Invoice No: INV-1011
+Date: 02/12/2026
+Items:
+Vitamin D3 1000 IU Tablets 2 x 850.00 = 1,700.00
+Omega 3 Fish Oil 60 Capsules 1 x 2,400.00 = 2,400.00
+Subtotal: Rs 4,100.00
+GST (17%): Rs 697.00
+Grand Total: Rs 4,797.00

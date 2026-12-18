@@ -1,0 +1,8 @@
+CityCare Diagnostics (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Hira Shahid (Synthetic)
+Age/Sex: 25/F
+Report Date: 32/13/2026
+Test Results:
+Hemoglobin 12.8 g/dL 12.0 - 15.5
+ESR 18 mm/hr 0 - 20

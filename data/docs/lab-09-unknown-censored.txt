@@ -1,0 +1,9 @@
+CityCare Diagnostics (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Zainab Ali (Synthetic)
+Age/Sex: 38/F
+Report Date: 04/12/2026
+Test Results:
+CRP <5 mg/L 0 - 10
+Zinc Level 82 mg/dL 70 - 120
+Ferritin 64 ng/mL 15 - 150

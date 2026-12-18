@@ -1,0 +1,10 @@
+PharmaDistro (Synthetic)
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Invoice No: INV-1010
+Date: 30/02/2026
+Items:
+Cough Syrup Bottle 10 x 320.00 = 3,200.00
+Returned Item Adjustment -2 x 500.00 = -1,000.00
+Subtotal: Rs 2,200.00
+GST (17%): Rs 374.00
+Grand Total: Rs 2,574.00

@@ -1,0 +1,11 @@
+PharmaDistro (Synthetic)
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Invoice No: INV-1003
+Date: 09/12/2026
+Items:
+Omeprazole Capsules qty 20 @ Rs 600 = Rs 12,000
+ORS Sachets Box qty 15 @ Rs 400 = Rs 6,000
+Subtotal: Rs 18,000.00
+GST (17%): Rs 3,060.00
+Discount: Rs 1,000.00
+Grand Total: Rs 20,060.00

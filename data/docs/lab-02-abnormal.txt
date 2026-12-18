@@ -1,0 +1,10 @@
+CityCare Diagnostics (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Fatima Noor (Synthetic)
+Age/Sex: 47/F
+Report Date: 11/12/2026
+Test Results:
+Hemoglobin | 9.8 | g/dL | 12.0-15.5 |
+Glucose | 214 | mg/dL | 70-110 |
+HbA1c | 8.4 | % | 4.0-5.6 |
+Cholesterol | 180 | mg/dL | 0-200 |

@@ -1,0 +1,9 @@
+NorthLab (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Omar Farooq (Synthetic)
+Age/Sex: 44/M
+Report Date: 05/12/2026
+Test Results:
+Glucose | 118 | mg/dL | 70-110 |
+Glucose | 96 | mg/dL | 70-110 |
+Creatinine | 1.1 | mg/dL | 0.6-1.3 |

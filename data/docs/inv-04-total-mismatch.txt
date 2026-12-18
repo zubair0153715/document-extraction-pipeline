@@ -1,0 +1,10 @@
+MediSupply Traders (Synthetic)
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Invoice No: INV-1004
+Date: 08/12/2026
+Items:
+Digital Thermometer 4 x 1,500.00 = 6,000.00
+BP Monitor Cuff 2 x 2,500.00 = 5,000.00
+Subtotal: Rs 11,000.00
+GST (17%): Rs 1,870.00
+Grand Total: Rs 13,870.00

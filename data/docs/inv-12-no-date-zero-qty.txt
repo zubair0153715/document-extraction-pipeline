@@ -1,0 +1,9 @@
+OfficeNeeds (Synthetic)
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Invoice No: INV-1012
+Items:
+Stapler | 0 | 500.00 | 0.00
+Files Pack | 4 | 200.00 | 800.00
+Subtotal: Rs 800.00
+GST (17%): Rs 136.00
+Grand Total: Rs 936.00

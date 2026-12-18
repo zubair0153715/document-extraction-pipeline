@@ -1,0 +1,7 @@
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Date: 04/12/2026
+Items:
+Printer Paper Ream 5 x 1,100.00 = 5,500.00
+Subtotal: Rs 5,500.00
+GST (17%): Rs 935.00
+Grand Total: Rs 6,435.00

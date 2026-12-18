@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Extraction Pipeline — Lab Report / Invoice to Validated JSON</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #f6f8fb; color: #16202e; margin: 0; padding: 24px 16px 48px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .sub { color: #44566b; margin: 0 0 16px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chip { background: #e3ecf7; border: 1px solid #c3d4ea; border-radius: 999px;
+          padding: 6px 14px; font-size: 14px; font-weight: 600; }
+  .card { background: #fff; border: 1px solid #dde5ee; border-radius: 12px;
+          padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 17px; margin: 0 0 10px; }
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { background: #1c5fb8; color: #fff; border: 0; border-radius: 8px;
+           padding: 9px 14px; font-size: 14px; cursor: pointer; }
+  button.secondary { background: #eef3f9; color: #1c5fb8; border: 1px solid #c3d4ea; }
+  button:hover { opacity: .9; }
+  textarea { width: 100%; min-height: 110px; border: 1px solid #c9d5e4; border-radius: 8px;
+             padding: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  pre { background: #0f1b2a; color: #d7e6f5; border-radius: 8px; padding: 14px;
+        overflow-x: auto; font-size: 12.5px; line-height: 1.5; margin: 0; }
+  pre.source { background: #f2f5f9; color: #24344a; border: 1px solid #dde5ee; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e6edf5; }
+  th { color: #44566b; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+  .flag-H, .flag-L { color: #b3261e; font-weight: 700; }
+  .flag-N { color: #1e7d32; font-weight: 600; }
+  .flagitem { border-left: 4px solid #e8a13a; background: #fdf6ea; border-radius: 6px;
+              padding: 9px 12px; margin-bottom: 8px; font-size: 14px; }
+  .flagitem.error { border-left-color: #b3261e; background: #fdecea; }
+  .ok { border-left: 4px solid #1e7d32; background: #eaf5ec; border-radius: 6px;
+        padding: 9px 12px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .meta { font-size: 14px; color: #33465e; margin-bottom: 10px; line-height: 1.6; }
+  .note { font-size: 13px; color: #5a6d82; line-height: 1.55; }
+  code { background: #eef3f9; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>A lab report is data locked inside a PDF.</h1>
+  <p class="sub">This pipeline unlocks it: PDF text &rarr; structured JSON &rarr; validation rules
+     (reference ranges, missing fields, invoice maths) &rarr; doubtful fields go to a human
+     review queue. Nothing doubtful is silently trusted.</p>
+  <div class="chips">
+    <span class="chip">24 synthetic test documents</span>
+    <span class="chip">381/381 fields extracted correctly</span>
+    <span class="chip">33/33 planted problems caught</span>
+    <span class="chip">0 false-positive flags</span>
+  </div>
+
+  <div class="card">
+    <h2>1. Pick a synthetic sample document</h2>
+    <div class="samples" id="samples"></div>
+    <p class="note" style="margin-top:12px">All samples are synthetic and labelled. Sample text below is the
+       pre-extracted PDF text layer. Uploaded PDFs are parsed in your browser with pdf.js.
+       Scanned images need OCR first — that step is not in this demo, and the README says so plainly.</p>
+    <div class="row">
+      <label><strong>Or upload your own PDF / .txt:</strong>
+        <input type="file" id="file" accept=".pdf,.txt"></label>
+    </div>
+    <div class="row" style="align-items:flex-start">
+      <textarea id="paste" placeholder="…or paste lab report / invoice text here"></textarea>
+    </div>
+    <div class="row"><button id="runPaste">Extract from pasted text</button>
+      <span class="note" id="status"></span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h2>2. Source document text</h2><pre class="source" id="source">Pick a sample above.</pre></div>
+    <div class="card"><h2>3. Extracted data</h2><div class="meta" id="meta"></div><div id="table"></div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h2>4. Validation flags &amp; human review queue</h2><div id="flags"></div></div>
+    <div class="card"><h2>5. Structured JSON</h2><pre id="json">{}</pre></div>
+  </div>
+
+  <p class="note">Built by Zubair Ali — AI Automation Specialist (n8n, LangGraph, WhatsApp chatbots),
+     2nd-year Pharm-D, SMBBMU Larkana. Python pipeline + tests + measured results in the
+     <a href="https://github.com/zubair0153715/document-extraction-pipeline">GitHub repo</a>.
+     Synthetic data only. Real patient or billing data needs consent, security and a BAA first.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="samples.js"></script>
+<script src="logic.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function render(text) {
+  $("source").textContent = text;
+  const out = extractDocument(text);
+  if (out.document_type === "lab_report") {
+    $("meta").innerHTML = "<strong>Lab report</strong> · " + esc(out.lab || "—") +
+      "<br>Patient: " + esc(out.patient || "—") + " · Age: " + esc(out.age == null ? "—" : out.age) +
+      " · Sex: " + esc(out.sex || "—") + " · Date: " + esc(out.date || "—");
+    $("table").innerHTML = "<table><tr><th>Test</th><th>Value</th><th>Unit</th><th>Reference</th><th>Flag</th></tr>" +
+      out.tests.map(t => "<tr><td>" + esc(t.test) + "</td><td>" + esc((t.qualifier || "") + t.value) +
+        "</td><td>" + esc(t.unit || "—") + "</td><td>" +
+        (t.ref_low == null ? "—" : esc(t.ref_low + "–" + t.ref_high)) +
+        "</td><td class='flag-" + esc(t.flag || "") + "'>" + esc(t.flag || "—") + "</td></tr>").join("") +
+      "</table>";
+  } else {
+    $("meta").innerHTML = "<strong>Invoice</strong> · " + esc(out.vendor || "—") +
+      "<br>No: " + esc(out.invoice_number || "—") + " · Date: " + esc(out.date || "—") +
+      " · Subtotal: " + esc(out.subtotal == null ? "—" : out.subtotal) +
+      " · Tax: " + esc(out.tax == null ? "—" : out.tax) +
+      (out.tax_percent ? " (" + out.tax_percent + "%)" : "") +
+      " · Total: " + esc(out.total == null ? "—" : out.total) + " " + esc(out.currency || "");
+    $("table").innerHTML = "<table><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>" +
+      out.items.map(i => "<tr><td>" + esc(i.item) + "</td><td>" + esc(i.qty) + "</td><td>" +
+        esc(i.unit_price) + "</td><td>" + esc(i.line_total) + "</td></tr>").join("") + "</table>";
+  }
+  $("flags").innerHTML = out.validation_flags.length
+    ? out.validation_flags.map(f => "<div class='flagitem " + esc(f.severity) + "'><strong>" +
+        esc(f.field) + "</strong> (" + esc(f.code) + ")<br>" + esc(f.message) + "</div>").join("") +
+      "<p class='note'>" + out.review_queue.length + " field(s) sent to the human review queue.</p>"
+    : "<div class='ok'>No validation flags. Every check passed.</div>";
+  $("json").textContent = JSON.stringify(out, null, 2);
+}
+
+SAMPLES.forEach(s => {
+  const b = document.createElement("button");
+  b.className = "secondary";
+  b.textContent = s.title;
+  b.onclick = () => { $("status").textContent = ""; render(s.text); };
+  $("samples").appendChild(b);
+});
+$("runPaste").onclick = () => {
+  const t = $("paste").value.trim();
+  if (t) render(t); else $("status").textContent = "Paste some text first.";
+};
+$("file").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  $("status").textContent = "Reading " + file.name + " …";
+  try {
+    if (file.name.toLowerCase().endsWith(".pdf")) {
+      if (typeof pdfjsLib === "undefined") throw new Error("pdf.js did not load (offline?). Paste the text instead.");
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      let text = "";
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        let lastY = null;
+        for (const item of content.items) {
+          if (lastY !== null && Math.abs(item.transform[5] - lastY) > 2) text += "\n";
+          text += item.str + " ";
+          lastY = item.transform[5];
+        }
+        text += "\n";
+      }
+      render(text);
+    } else {
+      render(await file.text());
+    }
+    $("status").textContent = "";
+  } catch (err) {
+    $("status").textContent = "Could not read that file: " + err.message;
+  }
+};
+render(SAMPLES[0].text);
+</script>
+</body>
+</html>

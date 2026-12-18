@@ -1,0 +1,10 @@
+LabChem Supplies (Synthetic)
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Invoice No: INV-1005
+Date: 07/12/2026
+Items:
+Test Tubes Pack 6 x 800.00 = 4,800.00
+Reagent Kit A 3 x 4,000.00 = 11,000.00
+Subtotal: Rs 15,800.00
+GST (17%): Rs 2,686.00
+Grand Total: Rs 18,486.00

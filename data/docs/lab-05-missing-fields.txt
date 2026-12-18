@@ -1,0 +1,10 @@
+CityCare Diagnostics (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Usman Tariq (Synthetic)
+Age/Sex: 61/M
+Report Date: 07/12/2026
+Test Results:
+Hemoglobin | 13.9 |  | 13.0-17.0 |
+Glucose | 105 |  | 70-110 |
+Urea | 38 | mg/dL |  |
+Potassium | 4.2 | mmol/L | 3.5-5.1 |

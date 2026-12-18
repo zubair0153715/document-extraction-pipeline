@@ -1,0 +1,9 @@
+CityCare Diagnostics (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Sana Tariq (Synthetic)
+Age/Sex: 41/F
+Report Date: 03/12/2026
+Test Results:
+Ferritin 1,250 ng/mL 15 - 150
+Triglycerides 142 mg/dL 0 - 150
+Bilirubin 0.8 mg/dL 0.1 - 1.2

@@ -1,0 +1,9 @@
+OfficeNeeds (Synthetic)
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Invoice No: INV-1009
+Date: 03/12/2026
+Items:
+Notebook Pack qty 12 @ Rs 250 = Rs 3,000
+Ballpoint Pens Box qty 6 @ Rs 300 = Rs 1,800
+Subtotal: Rs 4,800.00
+Grand Total: Rs 4,800.00

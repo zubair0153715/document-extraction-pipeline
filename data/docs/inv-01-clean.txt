@@ -1,0 +1,11 @@
+MediSupply Traders (Synthetic)
+INVOICE (SYNTHETIC - TEST DATA ONLY)
+Invoice No: INV-1001
+Date: 10/12/2026
+Items:
+Paracetamol 500mg Box 10 x 450.00 = 4,500.00
+Surgical Gloves Pack 5 x 1,200.00 = 6,000.00
+Hand Sanitizer 500ml 8 x 350.00 = 2,800.00
+Subtotal: Rs 13,300.00
+GST (17%): Rs 2,261.00
+Grand Total: Rs 15,561.00

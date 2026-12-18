@@ -1,0 +1,11 @@
+CityCare Diagnostics (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Patient: Ahmed Raza (Synthetic)
+Age/Sex: 34/M
+Report Date: 10/12/2026
+Test Results:
+Hemoglobin 14.2 g/dL 13.0 - 17.0
+WBC 6.8 x10^9/L 4.0 - 11.0
+Platelets 250 x10^9/L 150 - 400
+Glucose 92 mg/dL 70 - 110
+Creatinine 0.9 mg/dL 0.6 - 1.3

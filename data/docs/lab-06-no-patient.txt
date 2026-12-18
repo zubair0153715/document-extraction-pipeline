@@ -1,0 +1,6 @@
+NorthLab (Synthetic)
+SYNTHETIC LAB REPORT - TEST DATA ONLY
+Report Date: 06/12/2026
+Test Results:
+TSH: 2.4 mIU/L (Ref: 0.4-4.2)
+Vitamin D: 34 ng/mL (Ref: 30-100)
